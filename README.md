@@ -1,73 +1,140 @@
-# Privaro + OpenAI + Agents Example
+# Privaro + OpenAI Agents
 
-A runnable Python example showing how to use **Privaro** as a privacy layer for a simple multi-step AI agent before data reaches OpenAI.
+![python](https://img.shields.io/badge/python-3.10+-blue)
+![openai](https://img.shields.io/badge/openai-compatible-green)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-## What this demo does
+**Run OpenAI agents with real data — without exposing PII.**
 
-1. Starts a `Privaro` agent run
-2. Protects a user message containing PII
-3. Calls OpenAI with the sanitized message
-4. Simulates a tool/CRM lookup that also contains sensitive data
-5. Protects the tool output before sending it back to OpenAI
-6. Reveals the final answer inside Privaro's trusted boundary
-7. Ends the agent run
+---
 
-This demonstrates the core pattern:
+## 🚀 What this is
 
-```text
-User / Tool Data -> Privaro -> OpenAI -> Privaro Reveal
+This example shows how to integrate **Privaro** as a **privacy and control layer** in an OpenAI agent workflow.
+
+👉 Every interaction is:
+
+- detected (PII)
+- tokenized
+- controlled
+- auditable
+
+---
+
+## 🧩 Architecture
+
+```
+User / Tool Data
+      ↓
+   Privaro (protect)
+      ↓
+    OpenAI
+      ↓
+   Privaro (reveal + audit)
 ```
 
-## Requirements
+---
 
-- Python 3.10+
-- A valid `OPENAI_API_KEY`
-- A valid `PRIVARO_API_KEY`
-- A valid `PRIVARO_PIPELINE_ID`
-- Access to your Privaro proxy URL
+## 🔥 Why Privaro
 
-## Files
+### ❌ Without Privaro
 
-- `run_agent_demo.py` — main runnable example
-- `.env.example` — required environment variables
-- `requirements.txt` — Python dependencies
+- Raw personal data sent to OpenAI
+- No control over data exposure
+- No audit trail
+- Compliance risk (GDPR, AI Act)
 
-## Setup
+### ✅ With Privaro
+
+- PII never reaches the model
+- Data minimization by design
+- Full traceability per interaction
+- Enterprise-ready AI workflows
+
+---
+
+## ⚡ Quickstart
 
 ```bash
+git clone https://github.com/YOUR_REPO/privaro-openai-agents-example
+cd privaro-openai-agents-example
+
 python -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Fill in `.env` with your real values.
-
-## Run
+Fill your API keys and run:
 
 ```bash
 python run_agent_demo.py
 ```
 
-## Environment variables
+---
 
-```env
-OPENAI_API_KEY=your_openai_key
-PRIVARO_API_KEY=your_privaro_key
-PRIVARO_PIPELINE_ID=your_pipeline_id
-PRIVARO_BASE_URL=https://privaro-proxy-production.up.railway.app
-OPENAI_MODEL=gpt-4o-mini
+## 🔍 Example
+
+### Input
+
+```
+Hola, soy Juan Pérez, abogado de LegalCorp.
+Mi DNI es 12345678A y mi IBAN es ES76...
 ```
 
-## Notes
+### Protected
 
-- This example uses raw HTTP calls to Privaro so you can adapt it easily to any backend or framework.
-- It is intentionally simple and framework-free.
-- The exact response shape from your Privaro deployment may vary slightly. The script is written defensively and prints the full JSON if a field is missing.
+```
+Hola, soy [NM-0001].
+Mi DNI es [ID-0001] y mi IBAN es [BK-0001]
+```
 
-## Next step ideas
+---
 
-- Wrap this flow inside LangChain or CrewAI
-- Add a real tool call instead of the fake CRM lookup
-- Replace the single OpenAI completion with your own agent planner
-- Publish the same example in Node.js using `privaro-sdk-js`
+## 🤖 Use with Agents
+
+Supports:
+
+- multi-step agent workflows
+- tool calls (CRM, APIs, DBs)
+- chained reasoning
+- long-running executions
+
+---
+
+## 🧠 What this demo shows
+
+1. Start agent run
+2. Protect user input
+3. Call OpenAI with sanitized data
+4. Protect tool output
+5. Call OpenAI again
+6. Reveal final response safely
+7. End run + audit
+
+---
+
+## 🧠 Who is this for
+
+- AI engineers building production agents
+- ISVs building AI-powered products
+- Enterprises handling sensitive data
+
+---
+
+## 🔗 Related
+
+- Core Proxy → https://github.com/Maperez1972/privaro-proxy
+- JS SDK → https://github.com/Maperez1972/privaro-sdk-js
+- Python SDK → https://github.com/Maperez1972/privaro-sdk-python
+- LangChain example
+- CrewAI example
+- n8n example
+
+---
+
+## 🧭 Final Thought
+
+OpenAI gives you intelligence.
+
+Privaro gives you **control, safety, and auditability**.
