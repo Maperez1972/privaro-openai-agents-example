@@ -12,7 +12,7 @@ load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 PRIVARO_API_KEY = os.getenv("PRIVARO_API_KEY")
 PRIVARO_PIPELINE_ID = os.getenv("PRIVARO_PIPELINE_ID")
-PRIVARO_BASE_URL = os.getenv("PRIVARO_BASE_URL", "https://privaro-proxy-production.up.railway.app").rstrip("/")
+PRIVARO_BASE_URL = os.getenv("PRIVARO_BASE_URL", "https://api.privaro.ai").rstrip("/")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 if not all([OPENAI_API_KEY, PRIVARO_API_KEY, PRIVARO_PIPELINE_ID]):
@@ -51,7 +51,13 @@ def openai_chat(messages: List[Dict[str, str]]) -> str:
 def start_agent_run() -> str:
     payload = {
         "pipeline_id": PRIVARO_PIPELINE_ID,
-        "conversation_id": "demo-openai-agent-001",
+        # NOTE: no conversation_id here on purpose. AgentRunStartRequest
+        # (verified against app/routers/agent.py) has no such field --
+        # agent runs are scoped by agent_run_id instead, which is what
+        # every other call below uses. An earlier version of this
+        # example sent a conversation_id anyway; it was silently
+        # ignored by the API (unknown fields are dropped), which masked
+        # the fact that it never did anything.
         "metadata": {
             "source": "privaro-openai-agents-example",
             "demo": True
@@ -73,9 +79,14 @@ def protect_messages(agent_run_id: str, messages: List[Dict[str, str]]) -> Dict[
     return post("/v1/agent/protect", payload)
 
 def reveal_output(agent_run_id: str, content: str) -> Dict[str, Any]:
+    # AgentRevealRequest's field is called `text`, not `content` (verified
+    # against app/routers/agent.py) -- this was a real bug in an earlier
+    # version of this example: `text` is a required field with no
+    # default, so sending `content` instead triggered a 422 validation
+    # error on every run.
     payload = {
         "agent_run_id": agent_run_id,
-        "content": content
+        "text": content
     }
     return post("/v1/agent/reveal", payload)
 

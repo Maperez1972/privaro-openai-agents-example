@@ -56,7 +56,7 @@ User / Tool Data
 ## ⚡ Quickstart
 
 ```bash
-git clone https://github.com/YOUR_REPO/privaro-openai-agents-example
+git clone https://github.com/Maperez1972/privaro-openai-agents-example
 cd privaro-openai-agents-example
 
 python -m venv .venv
